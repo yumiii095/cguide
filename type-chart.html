@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CobblemonOasis 綠洲 - 屬性相剋計算機</title>
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    /* Calculator Custom Layout (100% Left-aligned with page title) */
+    .calc-container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 0 2.5rem 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Tabs */
+    .calc-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: #e2e8f0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border-color);
+    }
+    .calc-mode-tab {
+      padding: 0.85rem 1rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .calc-mode-tab.active {
+      background: #fef9c3;
+      color: #713f12;
+      box-shadow: inset 0 0 0 1px #facc15;
+    }
+
+    /* Section Headers */
+    .calc-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .calc-section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .calc-section-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Selected Chips Bar */
+    .selected-chips-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.85rem;
+      margin: 0.5rem 0 0.85rem;
+      min-height: 48px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .chip-remove {
+      cursor: pointer;
+      font-size: 0.75rem;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .chip-remove:hover {
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    /* 3x6 Grid of Buttons */
+    .types-grid-18 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.65rem;
+      margin: 0.5rem 0 1.25rem;
+    }
+    @media (max-width: 768px) {
+      .types-grid-18 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .type-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 0.35rem;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      min-height: 68px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+    .type-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .type-btn.selected {
+      outline: 3px solid #0f172a;
+      outline-offset: 2px;
+      transform: scale(0.97);
+      filter: brightness(1.12);
+    }
+    .type-btn.selected::after {
+      content: "✓";
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .type-btn img {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
+    }
+
+    /* Colors */
+    .btn-type-一般 { background-color: #9fa19f; }
+    .btn-type-火 { background-color: #e66d28; }
+    .btn-type-水 { background-color: #4d90e6; }
+    .btn-type-電 { background-color: #e6c328; }
+    .btn-type-草 { background-color: #63be44; }
+    .btn-type-冰 { background-color: #6ecfc8; }
+    .btn-type-格鬥 { background-color: #b82e2e; }
+    .btn-type-毒 { background-color: #943894; }
+    .btn-type-地面 { background-color: #d4b259; }
+    .btn-type-飛行 { background-color: #8a85e6; }
+    .btn-type-超能力 { background-color: #ea4683; }
+    .btn-type-蟲 { background-color: #9da924; }
+    .btn-type-岩石 { background-color: #a89f38; }
+    .btn-type-幽靈 { background-color: #604b82; }
+    .btn-type-龍 { background-color: #5a3ce6; }
+    .btn-type-鋼 { background-color: #a2b0c2; }
+    .btn-type-惡 { background-color: #57473b; }
+    .btn-type-妖精 { background-color: #d679a6; }
+
+    /* Matchup Report Card */
+    .matchup-report-card {
+      background: #f8fafc;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-group-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-link">
+        <span class="server-name-target">CobblemonOasis 綠洲</span>
+        <span class="brand-badge">WIKI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="beginner.html">新手專區</a></li>
+        <li><a href="commands.html">指令查詢</a></li>
+        <li><a href="pokedex.html">寶可夢圖鑑</a></li>
+        <li><a href="items.html">物品清單</a></li>
+        <li><a href="guides.html">攻略專區</a></li>
+        <li><a href="donate.html">贊助支持</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">⚔️ 寶可夢屬性相剋計算機</h1>
+    </div>
+
+    <!-- Main Calculator Component -->
+    <div class="calc-container">
+      
+      <!-- Top Tabs -->
+      <div class="calc-mode-tabs">
+        <button id="tab-by-type" class="calc-mode-tab active">按屬性點選</button>
+        <button id="tab-by-pokemon" class="calc-mode-tab">按寶可夢快速帶入</button>
+      </div>
+
+      <!-- Mode 1: By Type -->
+      <div id="mode-by-type">
+        
+        <!-- Defense Section -->
+        <div>
+          <div class="calc-section-header">
+            <div>
+              <div class="calc-section-title">🛡️ 防禦方屬性（受擊方，可選 1 或 2 個）</div>
+              <div class="calc-section-subtitle">點擊色塊選取受擊寶可夢的屬性</div>
+            </div>
+            <button id="btn-reset-def" class="btn btn-secondary btn-sm">清除防禦屬性</button>
+          </div>
+
+          <div class="selected-chips-bar" id="def-chips-bar"></div>
+          <div id="def-types-grid" class="types-grid-18"></div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.75rem 0;">
+
+        <!-- Attack Section -->
+        <div>
+          <div class="calc-section-header">
+            <div>
+              <div class="calc-section-title">⚔️ 攻擊方屬性（進攻方，可選 1 或 2 個）</div>
+              <div class="calc-section-subtitle">選 2 個屬性將啟動雙屬性打擊面 PK 與最佳技能推薦</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 700; color: #92400e; background: #fef3c7; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid #fde68a; cursor: pointer;">
+                <input type="checkbox" id="chk-stab" checked> ⚡ 計算本系加成 (STAB 1.5x)
+              </label>
+              <button id="btn-show-all-atk" class="btn btn-secondary btn-sm">清除進攻屬性</button>
+            </div>
+          </div>
+
+          <div class="selected-chips-bar" id="atk-chips-bar"></div>
+          <div id="atk-types-grid" class="types-grid-18"></div>
+        </div>
+      </div>
+
+      <!-- Mode 2: By Pokemon -->
+      <div id="mode-by-pokemon" style="display: none;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+          
+          <!-- Defending Pokemon Picker -->
+          <div class="card" style="background: #f8fafc;">
+            <div style="font-weight: 800; font-size: 1rem; margin-bottom: 0.5rem;">🛡️ 敵方 (防禦方寶可夢)</div>
+            <input type="text" id="poke-def-input" class="form-control" placeholder="輸入敵方名稱 (例如: 妙蛙草, 噴火龍)...">
+            <div id="poke-def-results" style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem;"></div>
+            <div id="poke-def-preview" style="display: none; align-items: center; gap: 1rem; margin-top: 0.75rem; background: #fff; padding: 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+              <img id="poke-def-img" style="width: 60px; height: 60px; object-fit: contain;">
+              <div>
+                <div id="poke-def-name" style="font-weight: 800;"></div>
+                <div id="poke-def-types" style="display: flex; gap: 4px; margin-top: 2px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attacking Pokemon Picker -->
+          <div class="card" style="background: #f8fafc;">
+            <div style="font-weight: 800; font-size: 1rem; margin-bottom: 0.5rem;">⚔️ 我方 (攻擊方寶可夢)</div>
+            <input type="text" id="poke-atk-input" class="form-control" placeholder="輸入我方名稱 (例如: 巨沼怪, 耿鬼)...">
+            <div id="poke-atk-results" style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem;"></div>
+            <div id="poke-atk-preview" style="display: none; align-items: center; gap: 1rem; margin-top: 0.75rem; background: #fff; padding: 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+              <img id="poke-atk-img" style="width: 60px; height: 60px; object-fit: contain;">
+              <div>
+                <div id="poke-atk-name" style="font-weight: 800;"></div>
+                <div id="poke-atk-types" style="display: flex; gap: 4px; margin-top: 2px;"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Live Calculation Results Area -->
+      <div style="border-top: 2px solid var(--border-color); padding-top: 1.75rem; margin-top: 1.5rem;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem;">
+          📊 戰鬥打擊分析報告
+        </h2>
+
+        <!-- Matchup Report Card (When 1 or 2 attack types are selected) -->
+        <div id="matchup-report-container"></div>
+
+        <!-- Full Multiplier Breakdown for Defense Types -->
+        <div id="multiplier-breakdown-section">
+          <div style="font-weight: 800; font-size: 1.05rem; color: var(--text-main); margin-bottom: 0.75rem;">
+            受擊方完整弱點與抗性分佈：
+          </div>
+          <div id="multiplier-breakdown-grid"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 18x18 Comparison Matrix Table (對照圖表) -->
+    <div class="card" style="max-width: 900px; margin: 2.5rem auto 0; padding: 1.75rem;">
+      <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">
+        📋 完整 18 屬性相剋對照矩陣
+      </h2>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+        橫列（左側）為「攻擊方屬性」，直行（上方）為「防守方屬性」。綠色「2」代表效果絕佳；紅色「½」代表效果不佳；黑色「0」代表完全免疫無效。
+      </p>
+      <div style="overflow-x: auto;">
+        <table id="matrix-table" style="width: 100%; border-collapse: collapse; min-width: 760px;"></table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <p>© 2026 本站由玩家自發性維護，非官方（伺服器管理團隊）直接運營。</p>
+  </footer>
+
+  <script src="data/database.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/type-chart.js"></script>
+</body>
+</html>

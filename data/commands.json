@@ -1,0 +1,786 @@
+[
+  {
+    "name": "/db [地標名]",
+    "category": "傳送",
+    "permission": "所有玩家",
+    "syntax": "/db [地標名]",
+    "description": "直接傳送到開放傳送的地標"
+  },
+  {
+    "name": "/gallery",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/gallery",
+    "description": "瀏覽、按讚及收藏其他玩家的藝術作品"
+  },
+  {
+    "name": "/warp spearpillar",
+    "category": "傳說祭殿",
+    "permission": "所有玩家",
+    "syntax": "/warp spearpillar",
+    "description": "槍之柱 (未開放)"
+  },
+  {
+    "name": "/warp rayquaza",
+    "category": "傳說祭殿",
+    "permission": "所有玩家",
+    "syntax": "/warp rayquaza",
+    "description": "天空之柱 → 烈空坐"
+  },
+  {
+    "name": "/warp groudon",
+    "category": "傳說祭殿",
+    "permission": "所有玩家",
+    "syntax": "/warp groudon",
+    "description": "火山口 → 固拉多"
+  },
+  {
+    "name": "/warp kyogre",
+    "category": "傳說祭殿",
+    "permission": "所有玩家",
+    "syntax": "/warp kyogre",
+    "description": "海淵神殿 → 蓋歐卡"
+  },
+  {
+    "name": "<party:1>",
+    "category": "展示",
+    "permission": "所有玩家",
+    "syntax": "<party:1>",
+    "description": "展示指定隊伍欄位的寶可夢（如<party:3>對應隊伍欄位3）"
+  },
+  {
+    "name": "/plw",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/plw",
+    "description": "開啟地標頁面"
+  },
+  {
+    "name": "/pass",
+    "category": "任務/獎勵",
+    "permission": "所有玩家",
+    "syntax": "/pass",
+    "description": "開啟通行證"
+  },
+  {
+    "name": "/recycle",
+    "category": "任務/獎勵",
+    "permission": "所有玩家",
+    "syntax": "/recycle",
+    "description": "開啟回收站"
+  },
+  {
+    "name": "/cobblemonconfig",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/cobblemonconfig",
+    "description": "寶可夢細節配置"
+  },
+  {
+    "name": "/wt",
+    "category": "任務/獎勵",
+    "permission": "所有玩家",
+    "syntax": "/wt",
+    "description": "奇蹟交換 (同 /wondertrade)"
+  },
+  {
+    "name": "/town",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/town",
+    "description": "查看領地指令"
+  },
+  {
+    "name": "/town setspawn",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/town setspawn",
+    "description": "在已認領的土地上設定城鎮傳送點"
+  },
+  {
+    "name": "/town spawn",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/town spawn",
+    "description": "回到城鎮傳送點（市長須先在已認領領地內設定）"
+  },
+  {
+    "name": "/town claim",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/town claim",
+    "description": "認領腳下 16×16 的區塊（限市長、副市長、領地管理員）"
+  },
+  {
+    "name": "/town unclaim",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/town unclaim",
+    "description": "放棄腳下的區塊"
+  },
+  {
+    "name": "/oasisfishing research",
+    "category": "釣魚",
+    "permission": "所有玩家",
+    "syntax": "/oasisfishing research",
+    "description": "查看圖鑑研究總進度"
+  },
+  {
+    "name": "/town inspect",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/town inspect",
+    "description": "查看腳下的城鎮與地產"
+  },
+  {
+    "name": "/town leave",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/town leave",
+    "description": "退出城鎮（有未處理的地產或市長繼任事項需先處理）"
+  },
+  {
+    "name": "/town invite [玩家名]",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/town invite [玩家名]",
+    "description": "邀請在線玩家加入城鎮（需有招募權限）"
+  },
+  {
+    "name": "/town invitations",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/town invitations",
+    "description": "查看城鎮邀請"
+  },
+  {
+    "name": "/town bank balance",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/town bank balance",
+    "description": "查看城鎮銀行餘額"
+  },
+  {
+    "name": "/town bank deposit [金額]",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/town bank deposit [金額]",
+    "description": "向城鎮銀行存入金幣"
+  },
+  {
+    "name": "/town bank withdraw [金額]",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/town bank withdraw [金額]",
+    "description": "向城鎮銀行提取金幣"
+  },
+  {
+    "name": "/res tp",
+    "category": "領地",
+    "permission": "所有玩家",
+    "syntax": "/res tp",
+    "description": "傳送到指定領地（例如 /res tp home）"
+  },
+  {
+    "name": "[i]",
+    "category": "展示",
+    "permission": "所有玩家",
+    "syntax": "[i]",
+    "description": "展示手上目前持有的物品"
+  },
+  {
+    "name": "/spawn",
+    "category": "傳送",
+    "permission": "所有玩家",
+    "syntax": "/spawn",
+    "description": "傳送回主城出生點"
+  },
+  {
+    "name": "/tpa",
+    "category": "傳送",
+    "permission": "所有玩家",
+    "syntax": "/tpa",
+    "description": "申請傳送到指定玩家的位置"
+  },
+  {
+    "name": "/tpahere",
+    "category": "傳送",
+    "permission": "所有玩家",
+    "syntax": "/tpahere",
+    "description": "申請將指定玩家傳送到你身邊"
+  },
+  {
+    "name": "/tpaccept",
+    "category": "傳送",
+    "permission": "所有玩家",
+    "syntax": "/tpaccept",
+    "description": "接受傳送申請（多人同時申請時可指定玩家：/tpaccept [玩家名]）"
+  },
+  {
+    "name": "/back",
+    "category": "傳送",
+    "permission": "所有玩家",
+    "syntax": "/back",
+    "description": "返回上一個地點（死亡或傳送前的位置）"
+  },
+  {
+    "name": "/cb trustlist",
+    "category": "雕塑版權保護",
+    "permission": "所有玩家",
+    "syntax": "/cb trustlist",
+    "description": "查看你的授權列表"
+  },
+  {
+    "name": "/cb untrust",
+    "category": "雕塑版權保護",
+    "permission": "所有玩家",
+    "syntax": "/cb untrust",
+    "description": "撤銷授權（例如 /cb untrust player1）"
+  },
+  {
+    "name": "/cb trust",
+    "category": "雕塑版權保護",
+    "permission": "所有玩家",
+    "syntax": "/cb trust",
+    "description": "授權其他玩家編輯你的所有版權聲明作品（例如 /cb trust player1）"
+  },
+  {
+    "name": "/cb setcopyable true/false",
+    "category": "雕塑版權保護",
+    "permission": "所有玩家",
+    "syntax": "/cb setcopyable true/false",
+    "description": "設定作品是否允許他人（所有人）編輯或複製，預設不允許"
+  },
+  {
+    "name": "/cb claimhand",
+    "category": "雕塑版權保護",
+    "permission": "所有玩家",
+    "syntax": "/cb claimhand",
+    "description": "認領手中的雕塑方塊"
+  },
+  {
+    "name": "/cb claim",
+    "category": "雕塑版權保護",
+    "permission": "所有玩家",
+    "syntax": "/cb claim",
+    "description": "認領你正在看的雕塑方塊"
+  },
+  {
+    "name": "/pokegift [玩家名][隊伍槽位]",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/pokegift [玩家名][隊伍槽位]",
+    "description": "贈送隊伍中指定槽位的寶可夢給玩家（同 /pokemongift，對方到郵箱領取）"
+  },
+  {
+    "name": "/sethome",
+    "category": "Home系統",
+    "permission": "所有玩家",
+    "syntax": "/sethome",
+    "description": "在目前站立位置設定紀錄點（不同VIP等級可設相對應數量）"
+  },
+  {
+    "name": "/home",
+    "category": "Home系統",
+    "permission": "所有玩家",
+    "syntax": "/home",
+    "description": "傳送回指定名稱的紀錄點"
+  },
+  {
+    "name": "/homes",
+    "category": "Home系統",
+    "permission": "所有玩家",
+    "syntax": "/homes",
+    "description": "查看所有已設定的紀錄點（同 /homelist）"
+  },
+  {
+    "name": "/delhome",
+    "category": "Home系統",
+    "permission": "所有玩家",
+    "syntax": "/delhome",
+    "description": "刪除指定名稱的紀錄點"
+  },
+  {
+    "name": "/money",
+    "category": "經濟",
+    "permission": "所有玩家",
+    "syntax": "/money",
+    "description": "查看玩家錢包餘額（可加幣種，如 /money [幣種]）"
+  },
+  {
+    "name": "/money top",
+    "category": "經濟",
+    "permission": "所有玩家",
+    "syntax": "/money top",
+    "description": "查看玩家經濟排名"
+  },
+  {
+    "name": "/money history",
+    "category": "經濟",
+    "permission": "所有玩家",
+    "syntax": "/money history",
+    "description": "查看玩家收支紀錄"
+  },
+  {
+    "name": "/r",
+    "category": "社交",
+    "permission": "所有玩家",
+    "syntax": "/r",
+    "description": "快速回覆上一個私聊訊息（例如 /r hello）"
+  },
+  {
+    "name": "/m",
+    "category": "社交",
+    "permission": "所有玩家",
+    "syntax": "/m",
+    "description": "快速單次私聊（同 /message、/msg、/talk、/tell，例如 /m player hello）"
+  },
+  {
+    "name": "/pvp",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/pvp",
+    "description": "開啟或關閉個人互傷功能，關閉後雙方都不會受到彼此傷害。每次切換冷卻時間為 15 秒。"
+  },
+  {
+    "name": "/pokeheal toggle",
+    "category": "VIP專屬",
+    "permission": "Master VIP專屬",
+    "syntax": "/pokeheal toggle",
+    "description": "切換開啟／關閉「戰後自動治療」開關（預設關閉）"
+  },
+  {
+    "name": "/pokeheal",
+    "category": "VIP專屬",
+    "permission": "VIP專屬",
+    "syntax": "/pokeheal",
+    "description": "查看 VIP 治療指令使用幫助與規則說明"
+  },
+  {
+    "name": "/pokeheal team",
+    "category": "VIP專屬",
+    "permission": "VIP專屬",
+    "syntax": "/pokeheal team",
+    "description": "治療整個隊伍的寶可夢（消耗藥品＋1 遺跡硬幣）"
+  },
+  {
+    "name": "/pokeheal [隊伍槽位]",
+    "category": "VIP專屬",
+    "permission": "VIP專屬",
+    "syntax": "/pokeheal [隊伍槽位]",
+    "description": "治療隊伍中第 1~6 號位的寶可夢（消耗藥品＋1 遺跡硬幣）"
+  },
+  {
+    "name": "/repair",
+    "category": "VIP專屬",
+    "permission": "VIP專屬",
+    "syntax": "/repair",
+    "description": "修補目前主手手持物品（消耗日／月額度）"
+  },
+  {
+    "name": "/fly",
+    "category": "VIP專屬",
+    "permission": "VIP專屬",
+    "syntax": "/fly",
+    "description": "開啟／關閉飛行（切換分流或重生後需重新輸入開啟）"
+  },
+  {
+    "name": "/ultra resume",
+    "category": "究極洞穴",
+    "permission": "所有玩家",
+    "syntax": "/ultra resume",
+    "description": "恢復之前在究極空間登記暫停的巢穴挑戰"
+  },
+  {
+    "name": "/ultra leave",
+    "category": "究極洞穴",
+    "permission": "所有玩家",
+    "syntax": "/ultra leave",
+    "description": "究極空間巢穴背包滿時，整理背包後結算並離場"
+  },
+  {
+    "name": "/warp evs",
+    "category": "傳送",
+    "permission": "所有玩家",
+    "syntax": "/warp evs",
+    "description": "傳送至「EVS 努力值訓練場」（每次 2 枚遺跡硬幣）"
+  },
+  {
+    "name": "/lbl progress",
+    "category": "任務/獎勵",
+    "permission": "所有玩家",
+    "syntax": "/lbl progress",
+    "description": "查詢幸運方塊累計開啟次數與保底進度"
+  },
+  {
+    "name": "/onlinereward",
+    "category": "任務/獎勵",
+    "permission": "所有玩家",
+    "syntax": "/onlinereward",
+    "description": "查看今天的在線獎勵進度（達到檔位後系統會自動寄出獎勵，每檔每天一次）"
+  },
+  {
+    "name": "/bingo",
+    "category": "任務/獎勵",
+    "permission": "所有玩家",
+    "syntax": "/bingo",
+    "description": "打開 Bingo（冰菓）活動任務棋盤"
+  },
+  {
+    "name": "/daycare",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/daycare",
+    "description": "快速開啟培育屋（孵蛋）操作介面"
+  },
+  {
+    "name": "/cosmetic",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/cosmetic",
+    "description": "快速開啟個人衣櫥／時裝介面"
+  },
+  {
+    "name": "/edithome",
+    "category": "Home系統",
+    "permission": "所有玩家",
+    "syntax": "/edithome [名稱]",
+    "description": "打開指定紀錄點的編輯選項（例如 /edithome base）"
+  },
+  {
+    "name": "/tpdeny",
+    "category": "傳送",
+    "permission": "所有玩家",
+    "syntax": "/tpdeny [玩家名]",
+    "description": "拒絕傳送申請（多人同時申請時可指定玩家）"
+  },
+  {
+    "name": "/tpignore",
+    "category": "傳送",
+    "permission": "所有玩家",
+    "syntax": "/tpignore",
+    "description": "開啟／關閉忽略傳送申請（開啟時自己也無法發送申請，再輸入一次切換回來）"
+  },
+  {
+    "name": "/rtp",
+    "category": "傳送",
+    "permission": "所有玩家",
+    "syntax": "/rtp",
+    "description": "在允許的範圍內隨機傳送到安全落點（受世界、區域限制，可能找不到落點）"
+  },
+  {
+    "name": "/gym setwarp VISITOR",
+    "category": "道館",
+    "permission": "所有玩家",
+    "syntax": "/gym setwarp VISITOR",
+    "description": "設定道館「訪客入口」點位（需在所屬城鎮已認領的領地內）"
+  },
+  {
+    "name": "/gym setwarp CHALLENGER",
+    "category": "道館",
+    "permission": "所有玩家",
+    "syntax": "/gym setwarp CHALLENGER",
+    "description": "設定道館「挑戰者位」點位"
+  },
+  {
+    "name": "/gym setwarp GYMLEADER",
+    "category": "道館",
+    "permission": "所有玩家",
+    "syntax": "/gym setwarp GYMLEADER",
+    "description": "設定道館「館主位」點位"
+  },
+  {
+    "name": "/gym recover",
+    "category": "道館",
+    "permission": "所有玩家",
+    "syntax": "/gym recover",
+    "description": "挑戰費用或結果有疑問時，用來核對並處理未完成的挑戰"
+  },
+  {
+    "name": "/friend",
+    "category": "社交",
+    "permission": "所有玩家",
+    "syntax": "/friend",
+    "description": "管理好友"
+  },
+  {
+    "name": "/friend add",
+    "category": "社交",
+    "permission": "所有玩家",
+    "syntax": "/friend add [玩家]",
+    "description": "發送好友申請"
+  },
+  {
+    "name": "/friend accept",
+    "category": "社交",
+    "permission": "所有玩家",
+    "syntax": "/friend accept [玩家]",
+    "description": "接受好友申請"
+  },
+  {
+    "name": "/party",
+    "category": "社交",
+    "permission": "所有玩家",
+    "syntax": "/party",
+    "description": "查看小隊"
+  },
+  {
+    "name": "/party create",
+    "category": "社交",
+    "permission": "所有玩家",
+    "syntax": "/party create",
+    "description": "建立小隊（隊長）"
+  },
+  {
+    "name": "/party invite",
+    "category": "社交",
+    "permission": "所有玩家",
+    "syntax": "/party invite [玩家]",
+    "description": "邀請玩家加入小隊"
+  },
+  {
+    "name": "/party accept",
+    "category": "社交",
+    "permission": "所有玩家",
+    "syntax": "/party accept [小隊ID]",
+    "description": "接受小隊邀請（也可點訊息中的接受按鈕）"
+  },
+  {
+    "name": "/mail",
+    "category": "郵件",
+    "permission": "所有玩家",
+    "syntax": "/mail",
+    "description": "開啟郵箱，跨服領取獎勵和玩家來信（同 /mailbox）"
+  },
+  {
+    "name": "/money help",
+    "category": "經濟",
+    "permission": "所有玩家",
+    "syntax": "/money help",
+    "description": "查看 /money 相關指令說明"
+  },
+  {
+    "name": "/oasisgts",
+    "category": "經濟",
+    "permission": "所有玩家",
+    "syntax": "/oasisgts",
+    "description": "打開 GTS，以金幣買賣物品與寶可夢（雙方不必同時在線）"
+  },
+  {
+    "name": "/shop",
+    "category": "經濟",
+    "permission": "所有玩家",
+    "syntax": "/shop",
+    "description": "開啟系統商店，購買精靈球、食物、建材等道具"
+  },
+  {
+    "name": "/exchange",
+    "category": "經濟",
+    "permission": "所有玩家",
+    "syntax": "/exchange",
+    "description": "進入兌換中心"
+  },
+  {
+    "name": "/crate",
+    "category": "經濟",
+    "permission": "所有玩家",
+    "syntax": "/crate",
+    "description": "查看收藏箱"
+  },
+  {
+    "name": "/crate preview",
+    "category": "經濟",
+    "permission": "所有玩家",
+    "syntax": "/crate preview [箱子]",
+    "description": "預覽箱子的獎品、機率與開啟方式（例如 /crate preview halloween），不扣鑰匙"
+  },
+  {
+    "name": "/crate keys",
+    "category": "經濟",
+    "permission": "所有玩家",
+    "syntax": "/crate keys",
+    "description": "查看自身擁有的各種抽獎箱鑰匙"
+  },
+  {
+    "name": "/crate open",
+    "category": "經濟",
+    "permission": "所有玩家",
+    "syntax": "/crate open [箱子]",
+    "description": "開啟箱子，每次消耗 1 把對應鑰匙（虛擬或實體）"
+  },
+  {
+    "name": "/raid",
+    "category": "團體戰",
+    "permission": "所有玩家",
+    "syntax": "/raid",
+    "description": "在首都開啟團戰頁面"
+  },
+  {
+    "name": "/raid capture",
+    "category": "團體戰",
+    "permission": "所有玩家",
+    "syntax": "/raid capture",
+    "description": "通關第 5 層後，隊長進入捕捉戰"
+  },
+  {
+    "name": "/bingo give",
+    "category": "任務/獎勵",
+    "permission": "所有玩家",
+    "syntax": "/bingo give",
+    "description": "打開代交選擇入口，為其他玩家代交寶可夢（進度與獎勵歸對方）"
+  },
+  {
+    "name": "/bingo give [玩家名]",
+    "category": "任務/獎勵",
+    "permission": "所有玩家",
+    "syntax": "/bingo give [玩家名]",
+    "description": "為指定玩家的 Bingo 棋盤代交寶可夢（消耗你選中的個體）"
+  },
+  {
+    "name": "/bingo top",
+    "category": "任務/獎勵",
+    "permission": "所有玩家",
+    "syntax": "/bingo top",
+    "description": "查看本期 Bingo 完成格數排行榜"
+  },
+  {
+    "name": "/bingo time",
+    "category": "任務/獎勵",
+    "permission": "所有玩家",
+    "syntax": "/bingo time",
+    "description": "查看本期 Bingo 重置時間"
+  },
+  {
+    "name": "/bingo recover",
+    "category": "任務/獎勵",
+    "permission": "所有玩家",
+    "syntax": "/bingo recover",
+    "description": "檢查尚未確認的 Bingo 提交或領獎"
+  },
+  {
+    "name": "/ranked",
+    "category": "排位對戰",
+    "permission": "所有玩家",
+    "syntax": "/ranked",
+    "description": "加入排位配對、查看戰績與排行榜"
+  },
+  {
+    "name": "/distortion claim",
+    "category": "任務/獎勵",
+    "permission": "所有玩家",
+    "syntax": "/distortion claim",
+    "description": "時空扭曲獎勵因背包滿而未領時，騰出空間後補領"
+  },
+  {
+    "name": "/terminal",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/terminal",
+    "description": "存取個人的跨服倉庫"
+  },
+  {
+    "name": "/terminal help",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/terminal help",
+    "description": "查看個人倉庫的指令說明"
+  },
+  {
+    "name": "/titles",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/titles",
+    "description": "查看稱號的描述、期限與附帶效果，並選擇要使用的稱號"
+  },
+  {
+    "name": "/sign",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/sign",
+    "description": "在主手物品（地圖畫或收藏品）署名；自己已署名時再輸入會取消署名。已有額外說明（Lore）的物品無法署名"
+  },
+  {
+    "name": "/sign info",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/sign info",
+    "description": "查看主手物品的署名者"
+  },
+  {
+    "name": "/owomap push",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/owomap push",
+    "description": "地圖署名跨服同步失敗時，主手持圖輸入重試"
+  },
+  {
+    "name": "/cb info",
+    "category": "雕塑版權保護",
+    "permission": "所有玩家",
+    "syntax": "/cb info",
+    "description": "對準雕塑方塊，查看作者與目前是否開放複製與編輯"
+  },
+  {
+    "name": "/legend",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/legend",
+    "description": "查看今天降臨了幾隻傳說寶可夢，以及你站的地方可能出現哪些"
+  },
+  {
+    "name": "/legend pool",
+    "category": "個人功能",
+    "permission": "所有玩家",
+    "syntax": "/legend pool",
+    "description": "查看每隻傳說寶可夢的出沒條件"
+  },
+  {
+    "name": "/radarbar",
+    "category": "方向雷達",
+    "permission": "所有玩家",
+    "syntax": "/radarbar",
+    "description": "查看方向雷達設定"
+  },
+  {
+    "name": "/radarbar on",
+    "category": "方向雷達",
+    "permission": "所有玩家",
+    "syntax": "/radarbar on",
+    "description": "開啟整條方向雷達"
+  },
+  {
+    "name": "/radarbar off",
+    "category": "方向雷達",
+    "permission": "所有玩家",
+    "syntax": "/radarbar off",
+    "description": "關閉整條方向雷達"
+  },
+  {
+    "name": "/radarbar [分類] on",
+    "category": "方向雷達",
+    "permission": "所有玩家",
+    "syntax": "/radarbar [分類] on",
+    "description": "開啟單一類別的雷達偵測（分類：hunt 狩獵目標、drone 洛托姆無人機、alpha 頭目、shiny 異色、mythical 幻之、legendary 傳說）"
+  },
+  {
+    "name": "/radarbar [分類] off",
+    "category": "方向雷達",
+    "permission": "所有玩家",
+    "syntax": "/radarbar [分類] off",
+    "description": "關閉單一類別的雷達偵測（分類：hunt 狩獵目標、drone 洛托姆無人機、alpha 頭目、shiny 異色、mythical 幻之、legendary 傳說）"
+  },
+  {
+    "name": "/hat",
+    "category": "VIP專屬",
+    "permission": "VIP專屬",
+    "syntax": "/hat",
+    "description": "把手上的物品戴到頭上，再用一次摘下"
+  },
+  {
+    "name": "/vault",
+    "category": "經濟",
+    "permission": "所有玩家",
+    "syntax": "/vault",
+    "description": "查看長期未登入帳戶的寶可幣解凍進度"
+  }
+]

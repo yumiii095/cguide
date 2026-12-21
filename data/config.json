@@ -1,0 +1,105 @@
+{
+  "serverName": "Cobblemon 攻略站",
+  "tagline": "全新版本 全新攻略",
+  "description": "這是一個提供純淨、流暢且充滿社群活力的 Cobblemon 伺服器，期待與你一同建立家園與冒險。",
+  "quickNav": [
+    {
+      "icon": "🔰",
+      "title": "新手入門專區",
+      "desc": "鍵盤快捷鍵對照、從零開始的冒險開局與領地防護教學。",
+      "link": "beginner.html"
+    },
+    {
+      "icon": "⌨️",
+      "title": "指令速查手冊",
+      "desc": "寶可夢指令、領地操作、實用快捷功能一鍵複製。",
+      "link": "commands.html"
+    },
+    {
+      "icon": "📖",
+      "title": "Cobblemon 圖鑑",
+      "desc": "查詢 1,000+ 隻寶可夢擊敗掉落物機率與生成群系。",
+      "link": "pokedex.html"
+    },
+    {
+      "icon": "🧭",
+      "title": "進階攻略指南",
+      "desc": "精靈球製作、牧場繁育、努力值培育等實用教學。",
+      "link": "guides.html"
+    }
+  ],
+  "commandCategories": [
+    {
+      "name": "個人功能",
+      "icon": "🎮"
+    },
+    {
+      "name": "任務/獎勵",
+      "icon": "🎁"
+    },
+    {
+      "name": "社交",
+      "icon": "💬"
+    },
+    {
+      "name": "方向雷達",
+      "icon": "📡"
+    },
+    {
+      "name": "領地",
+      "icon": "🏕️"
+    },
+    {
+      "name": "Home系統",
+      "icon": "🏠"
+    },
+    {
+      "name": "經濟",
+      "icon": "💰"
+    },
+    {
+      "name": "傳送",
+      "icon": "🧭"
+    },
+    {
+      "name": "VIP專屬",
+      "icon": "👑"
+    },
+    {
+      "name": "究極洞穴",
+      "icon": "🌀"
+    },
+    {
+      "name": "雕塑版權保護",
+      "icon": "🛡️"
+    },
+    {
+      "name": "展示",
+      "icon": "📦"
+    },
+    {
+      "name": "釣魚",
+      "icon": "🎣"
+    },
+    {
+      "name": "道館",
+      "icon": "⚔️"
+    },
+    {
+      "name": "郵件",
+      "icon": "📬"
+    },
+    {
+      "name": "排位對戰",
+      "icon": "🏆"
+    },
+    {
+      "name": "團體戰",
+      "icon": "🐉"
+    },
+    {
+      "name": "傳說祭殿",
+      "icon": "📌"
+    }
+  ]
+}
