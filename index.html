@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CobblemonOasis 綠洲 - 官方百科與指南</title>
+  <title>Cobblemon 攻略站｜圖鑑・攻略・指令</title>
   <!-- Open Graph / Discord Preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cobblemon 攻略站">
-  <meta property="og:title" content="CobblemonOasis 綠洲 - 官方百科與指南">
+  <meta property="og:title" content="Cobblemon 攻略站｜圖鑑・攻略・指令">
   <meta property="og:description" content="Cobblemon 攻略站，收錄新手教學、指令查詢、寶可夢圖鑑與刷新地點、物品清單與進階攻略。">
   <meta property="og:url" content="https://cobblewiki.vercel.app/">
   <meta property="og:image" content="https://cobblewiki.vercel.app/images/banners/og-image.jpg">
   <meta property="og:image:width" content="1024">
   <meta property="og:image:height" content="542">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CobblemonOasis 綠洲 - 官方百科與指南">
+  <meta name="twitter:title" content="Cobblemon 攻略站｜圖鑑・攻略・指令">
   <meta name="twitter:description" content="Cobblemon 攻略站，收錄新手教學、指令查詢、寶可夢圖鑑與刷新地點、物品清單與進階攻略。">
   <meta name="twitter:image" content="https://cobblewiki.vercel.app/images/banners/og-image.jpg">
   <!-- /Open Graph -->
@@ -215,7 +215,7 @@
       const cfg = await Core.loadJSON('config', 'data/config.json');
       if (cfg) {
         if (cfg.serverName) {
-          const expectedTitle = `${cfg.serverName} - 官方百科與指南`;
+          const expectedTitle = `${cfg.serverName}｜圖鑑・攻略・指令`;
           if (document.title !== expectedTitle) document.title = expectedTitle;
           document.querySelectorAll('.server-name-target').forEach(el => {
             if (el.textContent !== cfg.serverName) el.textContent = cfg.serverName;
